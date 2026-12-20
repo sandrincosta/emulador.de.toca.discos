@@ -1,0 +1,49 @@
+{
+  "name": "toca-disco",
+  "productName": "Toca Disco",
+  "version": "1.0.0",
+  "description": "Toca-discos virtual que espelha e controla o que está tocando no seu Spotify",
+  "author": "Sandrin Costa",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sandrincosta/emulador.de.toca.discos.git"
+  },
+  "keywords": [
+    "spotify",
+    "electron",
+    "vinyl",
+    "turntable",
+    "toca-discos"
+  ],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "br.tocadisco.app",
+    "productName": "Toca Disco",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.music"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
